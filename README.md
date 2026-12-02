@@ -24,16 +24,20 @@ Memory files in the project (names can be changed in the config): `log.md` (the 
 - Python 3.8+ available as `python` on PATH. Check with `python --version`. On macOS/Linux, if you only have `python3`, install `python-is-python3` or add an alias. Standard library only, no `pip install` needed.
 - Git, for installing from GitHub and for the log reminder hook.
 
-### 2. Add the marketplace and install the plugin
+### 2. Install the plugin
 
-In a terminal:
+Claude Code installs plugins only from a known marketplace, so there are two steps: register this repository as a marketplace, then install the plugin from it. Pick the way that matches where you use Claude Code.
+
+**Claude desktop app.** Typing `/plugin ...` in the app only opens Settings → Plugins; the rest of the command is ignored. Instead, open Settings → Plugins, press **Add**, add the marketplace `Ivan-Ant/memkit`, then install **memkit** from it. Or use the terminal commands below: they install for the app too.
+
+**Terminal** (works for every Claude Code client):
 
 ```
 claude plugin marketplace add Ivan-Ant/memkit
 claude plugin install memkit@memkit
 ```
 
-Or inside a Claude Code session. `/plugin` accepts only one command per message, so send these two lines as two separate messages:
+**Inside a CLI session** (`claude` in a terminal, not the desktop app). `/plugin` accepts only one command per message, so send these as two separate messages:
 
 ```
 /plugin marketplace add Ivan-Ant/memkit
@@ -43,7 +47,7 @@ Or inside a Claude Code session. `/plugin` accepts only one command per message,
 /plugin install memkit@memkit
 ```
 
-Restart the Claude Code session after installing.
+The marketplace step is needed once per machine. Restart the Claude Code session after installing.
 
 ### 3. Set it up in a project
 
@@ -87,7 +91,7 @@ claude plugin marketplace add "<path to the memkit folder>"
 claude plugin install memkit@memkit
 ```
 
-Or inside a Claude Code session, one message per command (quote the path if it contains spaces):
+Or inside a CLI session (not the desktop app, where `/plugin` only opens Settings → Plugins), one message per command (quote the path if it contains spaces):
 
 ```
 /plugin marketplace add "<path to the memkit folder>"
