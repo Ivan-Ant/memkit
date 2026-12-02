@@ -28,7 +28,19 @@ Memory files in the project (names can be changed in the config): `log.md` (the 
 
 Claude Code installs plugins only from a known marketplace, so there are two steps: register this repository as a marketplace, then install the plugin from it. Pick the way that matches where you use Claude Code.
 
-**Claude desktop app.** Typing `/plugin ...` in the app only opens Settings → Plugins; the rest of the command is ignored. Install the plugin from Settings → Plugins (the **Add** button), or use the project settings from [For a team](#for-a-team).
+**Claude desktop app, one link.** Copy this link into your browser's address bar and open it. The Claude app opens the add-plugin dialog with memkit already filled in; confirm it there:
+
+```
+claude://claude.ai/customize/plugins/new?marketplace=https%3A%2F%2Fgithub.com%2FIvan-Ant%2Fmemkit&plugin=memkit
+```
+
+GitHub does not make `claude://` links clickable, so it has to be copied. This link format is not documented by Anthropic yet and may change. If it doesn't work, install from Settings → Plugins (the **Add** button) with `https://github.com/Ivan-Ant/memkit`, or use the project settings from [For a team](#for-a-team).
+
+**Inside a Claude Code session** (v2.1.275 or later), one command:
+
+```
+/plugin install memkit --marketplace Ivan-Ant/memkit
+```
 
 **Terminal.** Needs the Claude Code CLI (the `claude` command). The desktop app does not install it; check with `claude --version`.
 
