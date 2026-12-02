@@ -41,6 +41,11 @@ def project_root(start=None):
     return git_root or cur
 
 
+def enabled(root):
+    """Hooks run only in projects set up with /memkit:mem-init (.claude/memkit.json exists)."""
+    return os.path.isfile(os.path.join(root, CONFIG_REL))
+
+
 def merge(base, extra):
     out = dict(base)
     for k, v in (extra or {}).items():

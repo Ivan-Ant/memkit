@@ -100,6 +100,8 @@ def main():
     common.utf8_stdio()
     data = json.loads(sys.stdin.buffer.read().decode("utf-8", "replace") or "{}")
     root = common.project_root()
+    if not common.enabled(root):
+        return
     prot = common.load_config(root)["protected"]
     tool = data.get("tool_name", "")
     ti = data.get("tool_input") or {}

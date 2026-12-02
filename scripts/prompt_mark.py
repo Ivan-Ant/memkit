@@ -18,6 +18,8 @@ def main():
     common.utf8_stdio()
     data = json.loads(sys.stdin.buffer.read().decode("utf-8", "replace") or "{}")
     root = common.project_root()
+    if not common.enabled(root):
+        return
     log = os.path.join(common.state_dir(root), ".prompts.log")
     ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
     sid = data.get("session_id", "")

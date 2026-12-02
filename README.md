@@ -133,7 +133,7 @@ Re-running `/memkit:mem-init` keeps the other config fields, doesn't overwrite e
 
 ## Hook behavior
 
-Any hook error is a silent skip (exit 0); memkit never breaks a session. A guard block is exit code 2 with an explanation for Claude. `log_reminder` only works in a git repository; memkit's own files (`.claude/memkit/`, `.claude/memkit.json`) and the log itself don't count.
+Hooks only work in projects where `/memkit:mem-init` was run (`.claude/memkit.json` exists); everywhere else they do nothing and create no files, so the plugin can stay installed globally. Any hook error is a silent skip (exit 0); memkit never breaks a session. A guard block is exit code 2 with an explanation for Claude. `log_reminder` only works in a git repository; memkit's own files (`.claude/memkit/`, `.claude/memkit.json`) and the log itself don't count.
 
 The `MEMKIT_TRANSCRIPTS_DIR` variable overrides the transcripts folder (for tests).
 

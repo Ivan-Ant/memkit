@@ -74,6 +74,8 @@ def build(root, today):
 def main():
     common.utf8_stdio()
     root = common.project_root()
+    if not common.enabled(root) and "--test" not in sys.argv:
+        return
     today = date.today()
     if "--date" in sys.argv:
         today = date.fromisoformat(sys.argv[sys.argv.index("--date") + 1])

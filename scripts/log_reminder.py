@@ -47,6 +47,8 @@ def main():
     if data.get("stop_hook_active"):
         return
     root = common.project_root()
+    if not common.enabled(root):
+        return
     cfg = common.load_config(root)
     log_rel = common.norm_rel(cfg["files"]["log"])
     sid = data.get("session_id", "")

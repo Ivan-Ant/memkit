@@ -120,7 +120,23 @@ def t_status():
 
 def t_status_broken():
     code, out, _ = run("status.py", stdin="{}", env_extra={"CLAUDE_PROJECT_DIR": os.path.join(tmp, "nope")})
-    assert code == 0 and "Today" in json.loads(out)["hookSpecificOutput"]["additionalContext"]
+    assert code == 0 and out.strip() == "", out
+
+
+def t_not_initialized():
+    """No .claude/memkit.json: every hook is silent and leaves no files (plugin can stay installed globally)."""
+    other = os.path.join(tmp, "plain")
+    write(os.path.join(other, "log.md"), "old\n")
+    subprocess.run(["git", "init", "-q", other], check=True)
+    env = {"CLAUDE_PROJECT_DIR": other}
+    assert run("status.py", stdin="{}", env_extra=env)[1].strip() == "", "status"
+    assert run("prompt_mark.py", stdin=json.dumps({"session_id": "x", "prompt": "hi"}), env_extra=env)[0] == 0
+    g = run("guard.py", stdin=json.dumps({"tool_name": "Write", "tool_input": {
+        "file_path": os.path.join(other, "log.md"), "content": "new"}}), env_extra=env)
+    assert g[0] == 0 and g[2].strip() == "", g
+    write(os.path.join(other, "a.py"), "x\n")
+    assert stop("s-plain", env=env)[1].strip() == "", "log reminder"
+    assert not os.path.exists(os.path.join(other, ".claude")), "state folder created"
 
 
 # --- UserPromptSubmit ---
@@ -224,6 +240,7 @@ def t_reminder_log_newer():
 def t_reminder_not_git():
     other = os.path.join(tmp, "nogit")
     write(os.path.join(other, "log.md"), "x")
+    write(os.path.join(other, ".claude", "memkit.json"), "{}")
     code, out, _ = stop("s-f", env={"CLAUDE_PROJECT_DIR": other})
     assert code == 0 and out.strip() == ""
 
@@ -320,6 +337,7 @@ ALL += [("guard: " + n, make_guard_case(t, ti, w)) for n, t, ti, w in GUARD_CASE
 ALL += [("guard: Write appending to the log", t_guard_write_append), ("guard: bad input", t_guard_bad_input),
         ("log-reminder", t_reminder), ("log-reminder: own files don't count", t_reminder_ignores_own_files),
         ("log-reminder: log is newer", t_reminder_log_newer), ("log-reminder: not git", t_reminder_not_git),
+        ("hooks: project without mem-init", t_not_initialized),
         ("token_report", t_tokens), ("history", t_history), ("manifests", t_manifests),
         ("nothing personal", t_no_personal)]
 
