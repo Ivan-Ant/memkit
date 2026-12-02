@@ -33,10 +33,13 @@ claude plugin marketplace add Ivan-Ant/memkit
 claude plugin install memkit@memkit
 ```
 
-Or inside a Claude Code session:
+Or inside a Claude Code session. `/plugin` accepts only one command per message, so send these two lines as two separate messages:
 
 ```
 /plugin marketplace add Ivan-Ant/memkit
+```
+
+```
 /plugin install memkit@memkit
 ```
 
@@ -82,6 +85,16 @@ To have the plugin offered to everyone who opens the project, add this to the pr
 ```
 claude plugin marketplace add "<path to the memkit folder>"
 claude plugin install memkit@memkit
+```
+
+Or inside a Claude Code session, one message per command (quote the path if it contains spaces):
+
+```
+/plugin marketplace add "<path to the memkit folder>"
+```
+
+```
+/plugin install memkit@memkit
 ```
 
 ## Config `.claude/memkit.json`
