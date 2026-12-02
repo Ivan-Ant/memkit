@@ -26,7 +26,20 @@ Memory files in the project (names can be changed in the config): `log.md` (the 
 
 ### 2. Install the plugin
 
-Pick the way that matches where you use Claude Code.
+**Easiest: ask Claude to do it.** Copy the text below, paste it as a message into any Claude Code session (desktop app Code tab, terminal or IDE) and send it. Claude finds the Claude Code CLI (the desktop app has one built in even when `claude` is not on PATH), installs memkit, checks Python and tells you what to do next. Approve the commands it asks to run.
+
+```
+Install the Claude Code plugin memkit for me (https://github.com/Ivan-Ant/memkit). Do all of it yourself; I only approve commands.
+1. Find the Claude Code CLI: `claude` on PATH, otherwise the newest claude binary bundled with the Claude desktop app (Windows: %LOCALAPPDATA%\Claude-Data\*\claude-code\<version>\*\claude.exe; macOS: search ~/Library/Application Support/Claude for claude-code). Check it with `--version`.
+2. Run: <cli> plugin install memkit --marketplace Ivan-Ant/memkit -y
+   If that flag is not supported, run `<cli> plugin marketplace add Ivan-Ant/memkit` and then `<cli> plugin install memkit@ivan-ant`.
+   If there is no CLI at all, add to ~/.claude/settings.json (keep everything else in it): "extraKnownMarketplaces": {"ivan-ant": {"source": {"source": "github", "repo": "Ivan-Ant/memkit"}}} and "enabledPlugins": {"memkit@ivan-ant": true}.
+3. Confirm with `<cli> plugin list` that memkit@ivan-ant is enabled.
+4. Check that `python --version` is 3.8 or later and that git is installed; if not, tell me how to fix it.
+5. Tell me to open a new session (plugins load at session start) and run /memkit:mem-init in my project.
+```
+
+**Other ways.**
 
 **Claude desktop app, one link.** Copy this link into your browser's address bar and open it. The Claude app opens the add-plugin dialog with memkit already filled in; confirm it there:
 
@@ -57,7 +70,7 @@ Open the project in Claude Code and run `/memkit:mem-init`. The skill asks for t
 
 ### Updating
 
-In the desktop app, update from Settings → Plugins. In a terminal with the Claude Code CLI:
+Ask Claude in any session: "Update the memkit plugin (memkit@ivan-ant) with the Claude Code CLI; if `claude` is not on PATH, use the one bundled with the Claude desktop app." Or update from Settings → Plugins in the desktop app. In a terminal with the Claude Code CLI:
 
 ```
 claude plugin marketplace update ivan-ant
@@ -68,7 +81,7 @@ No re-run is needed after updating: the `CLAUDE.md` rules take the scripts folde
 
 ### Uninstalling
 
-In the desktop app, use the `...` menu next to the plugin in Settings → Plugins. In a terminal with the Claude Code CLI:
+Ask Claude: "Uninstall the memkit plugin (memkit@ivan-ant) and remove the ivan-ant marketplace with the Claude Code CLI; if `claude` is not on PATH, use the one bundled with the Claude desktop app." Or use the `...` menu next to the plugin in Settings → Plugins. In a terminal with the Claude Code CLI:
 
 ```
 claude plugin uninstall memkit@ivan-ant
