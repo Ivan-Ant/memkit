@@ -28,9 +28,9 @@ Memory files in the project (names can be changed in the config): `log.md` (the 
 
 Claude Code installs plugins only from a known marketplace, so there are two steps: register this repository as a marketplace, then install the plugin from it. Pick the way that matches where you use Claude Code.
 
-**Claude desktop app.** Typing `/plugin ...` in the app only opens Settings → Plugins; the rest of the command is ignored. Instead, open Settings → Plugins, press **Add**, add the marketplace `Ivan-Ant/memkit`, then install **memkit** from it. Or use the terminal commands below: they install for the app too.
+**Claude desktop app.** Typing `/plugin ...` in the app only opens Settings → Plugins; the rest of the command is ignored, so the commands below do nothing there. Install the plugin from Settings → Plugins (the **Add** button), or use the project settings from [For a team](#for-a-team).
 
-**Terminal** (works for every Claude Code client):
+**Terminal.** Needs the Claude Code CLI (the `claude` command). The desktop app does not install it; check with `claude --version`.
 
 ```
 claude plugin marketplace add Ivan-Ant/memkit
@@ -55,6 +55,8 @@ Open the project in Claude Code and run `/memkit:mem-init`. The skill asks for t
 
 ### Updating
 
+In the desktop app, update from Settings → Plugins. In a terminal with the Claude Code CLI:
+
 ```
 claude plugin marketplace update memkit
 claude plugin update memkit@memkit
@@ -63,6 +65,8 @@ claude plugin update memkit@memkit
 No re-run is needed after updating: the `CLAUDE.md` rules take the scripts folder from the status line at session start. Run `/memkit:mem-init` again only to pick up a newer rules block.
 
 ### Uninstalling
+
+In the desktop app, use the `...` menu next to the plugin in Settings → Plugins. In a terminal with the Claude Code CLI:
 
 ```
 claude plugin uninstall memkit@memkit
@@ -85,6 +89,8 @@ To have the plugin offered to everyone who opens the project, add this to the pr
 ```
 
 ### Locally, without GitHub
+
+In a terminal with the Claude Code CLI:
 
 ```
 claude plugin marketplace add "<path to the memkit folder>"
