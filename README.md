@@ -28,7 +28,7 @@ Memory files in the project (names can be changed in the config): `log.md` (the 
 
 Claude Code installs plugins only from a known marketplace, so there are two steps: register this repository as a marketplace, then install the plugin from it. Pick the way that matches where you use Claude Code.
 
-**Claude desktop app.** Typing `/plugin ...` in the app only opens Settings → Plugins; the rest of the command is ignored, so the commands below do nothing there. Install the plugin from Settings → Plugins (the **Add** button), or use the project settings from [For a team](#for-a-team).
+**Claude desktop app.** Typing `/plugin ...` in the app only opens Settings → Plugins; the rest of the command is ignored. Install the plugin from Settings → Plugins (the **Add** button), or use the project settings from [For a team](#for-a-team).
 
 **Terminal.** Needs the Claude Code CLI (the `claude` command). The desktop app does not install it; check with `claude --version`.
 
