@@ -36,7 +36,7 @@ claude://claude.ai/customize/plugins/new?marketplace=https%3A%2F%2Fgithub.com%2F
 
 GitHub does not make `claude://` links clickable, so it has to be copied. This link format is not documented by Anthropic yet and may change. If it doesn't work, install from Settings → Plugins (the **Add** button) with `https://github.com/Ivan-Ant/memkit`, or use the project settings from [For a team](#for-a-team).
 
-**Inside a Claude Code session** (v2.1.275 or later), one command:
+**In a terminal Claude Code session** (v2.1.275 or later; not the desktop app), one command:
 
 ```
 /plugin install memkit --marketplace Ivan-Ant/memkit
