@@ -37,16 +37,6 @@ claude plugin marketplace add Ivan-Ant/memkit
 claude plugin install memkit@memkit
 ```
 
-**Inside a CLI session** (`claude` in a terminal, not the desktop app). `/plugin` accepts only one command per message, so send these as two separate messages:
-
-```
-/plugin marketplace add Ivan-Ant/memkit
-```
-
-```
-/plugin install memkit@memkit
-```
-
 The marketplace step is needed once per machine. Restart the Claude Code session after installing.
 
 ### 3. Set it up in a project
@@ -96,17 +86,6 @@ In a terminal with the Claude Code CLI:
 claude plugin marketplace add "<path to the memkit folder>"
 claude plugin install memkit@memkit
 ```
-
-Or inside a CLI session (not the desktop app, where `/plugin` only opens Settings → Plugins), one message per command (quote the path if it contains spaces):
-
-```
-/plugin marketplace add "<path to the memkit folder>"
-```
-
-```
-/plugin install memkit@memkit
-```
-
 ## Config `.claude/memkit.json`
 
 ```json
