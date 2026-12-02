@@ -1,0 +1,11 @@
+{
+  "name": "memkit",
+  "owner": {"name": "memkit"},
+  "plugins": [
+    {
+      "name": "memkit",
+      "source": "./",
+      "description": "Project memory and token savings on plain files under git."
+    }
+  ]
+}

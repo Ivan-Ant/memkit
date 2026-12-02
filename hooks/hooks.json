@@ -1,0 +1,35 @@
+{
+  "description": "memkit: status at session start, prompt timing, file protection, log reminder",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {"type": "command", "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/scripts/status.py\"", "timeout": 5}
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {"type": "command", "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/scripts/prompt_mark.py\"", "timeout": 5}
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {"type": "command", "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/scripts/guard.py\"", "timeout": 10}
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {"type": "command", "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/scripts/log_reminder.py\"", "timeout": 10}
+        ]
+      }
+    ]
+  }
+}
