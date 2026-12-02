@@ -10,23 +10,20 @@ Setup script: `${CLAUDE_PLUGIN_ROOT}/scripts/init.py`. Below, `INIT` = that path
 
 ## Steps
 
-1. **Scan.** `python -I INIT --scan` -> JSON: project root, current config (if already set up), candidate read-only folders (`readonly_candidates`). If a config exists, its values become the "(current)" options in the questions below.
+1. **Scan.** `python -I INIT --scan` -> JSON: project root, current config (if already set up). If a config exists, its values become the "(current)" options in the questions below. Ignore `readonly_candidates`: protected folders are not asked about.
 
-2. **Four questions in one AskUserQuestion call:**
-   - **Token threshold for the "Optimization report"** (header "Threshold"): `500,000 (Recommended)` (the minimum); `800,000`; `1,000,000`. A custom value via "Other". Don't accept less than 500,000: if a smaller value is entered, say the minimum is 500,000 and ask only this again.
-   - **User name for the rule texts** (header "Name"): `Skip` (rules will say "the user") and `Enter a name` with a hint to type the name via "Other".
-   - **Link at the end of replies** (header "Links"): `Obsidian` (vault name = project folder name; change it in `.claude/memkit.json` -> `end_link.vault`), `VS Code`, `None`.
-   - **Mode** (header "Mode"): `Propose first, act on command (Recommended)` -> `propose-first`; `Act right away` -> `act`.
+2. **Three questions in one AskUserQuestion call** (the user's name is not asked: rules say "the user"):
+   - **Token threshold** (header "Threshold"). Question: "After how many tokens per task should I show an optimization report (where the tokens went and how to save them)?" Options: `500,000 (Recommended)` — "The report shows up more often; fits most projects"; `800,000` — "The report only for large tasks". Any other value the user types via "Other". Don't accept less than 500,000: if a smaller value is entered, say the minimum is 500,000 and ask only this again.
+   - **Link at the end of replies** (header "Links"). Question: "Add a link at the end of the reply that opens the changed file?" Options: `None (Recommended)` — "No links"; `VS Code` — "Opens the file in VS Code"; `Obsidian` — "Opens the file in the Obsidian vault; vault name = project folder name" (change it in `.claude/memkit.json` -> `end_link.vault`).
+   - **Mode** (header "Mode"). Question: "When you ask \"how do I do this?\", what should Claude do?" Options: `Show the plan (Recommended)` — "Explains the plan and waits for a go-ahead; direct requests are done right away" -> `propose-first`; `Do it right away` — "Claude does it right away" -> `act`.
 
-3. **Protected folders.** If `readonly_candidates` is not empty, ask one more AskUserQuestion (multiSelect, header "Protect"): "Which folders should be read-only?", options: the folders found (up to 4) and `None`. If there are no candidates, don't ask. The log is always append-only; don't ask about it.
-
-4. **Run:**
+3. **Run:**
    ```
-   python -I INIT --threshold <N> --owner "<name or empty>" --end-link obsidian|vscode|none [--vault "<name>"] --mode propose-first|act --readonly <folders…>
+   python -I INIT --threshold <N> --end-link obsidian|vscode|none [--vault "<name>"] --mode propose-first|act
    ```
-   `--readonly` with no paths clears the list. Exit code 2 = threshold too low: go back to step 2 with only that question.
+   Never pass `--readonly`: without it the protected list in the config stays as it is (empty for a new project). Exit code 2 = threshold too low: go back to step 2 with only that question.
 
-5. **Report** briefly: what was created (`created_files`), what happened to CLAUDE.md (`created`/`appended`/`updated`), `.gitignore`, protected paths. Remind the user that hooks take effect from the next session (status at start) and right away (guard, log reminder), that the rules find the scripts through the `memkit scripts:` line of the session-start status, so a plugin update needs no re-run, and that "how did we do X last time" questions are handled by the `memkit:history` skill.
+4. **Report** briefly: what was created (`created_files`), what happened to CLAUDE.md (`created`/`appended`/`updated`), `.gitignore`. Mention in one line that folders can be protected from edits by adding them to `.claude/memkit.json` -> `protected.readonly`. Remind the user that hooks take effect from the next session (status at start) and right away (guard, log reminder), that the rules find the scripts through the `memkit scripts:` line of the session-start status, so a plugin update needs no re-run, and that "how did we do X last time" questions are handled by the `memkit:history` skill.
 
 ## Done when
 - `.claude/memkit.json` is written with the user's answers, threshold >= 500,000;

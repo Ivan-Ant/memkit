@@ -127,7 +127,7 @@ claude plugin install memkit@ivan-ant
 - `token_threshold`: at least 500,000.
 - `end_link.type`: `obsidian` (with `vault`), `vscode` or `none`.
 - `mode`: `propose-first` (on "how do I do this?", a plan and waiting for a go-ahead) or `act`.
-- `protected.readonly`: folders ending in `/` or files; existing content can't be changed, new files can be created. `protected.append_only`: append only; the one exception is the marker "(not implemented)" -> "(implemented…)".
+- `protected.readonly`: folders ending in `/` or files; existing content can't be changed, new files can be created. `/memkit:mem-init` doesn't ask about it and keeps the list as is: add paths here by hand. `protected.append_only`: append only; the one exception is the marker "(not implemented)" -> "(implemented…)".
 
 Re-running `/memkit:mem-init` keeps the other config fields, doesn't overwrite existing memory files and only updates the block between `<!-- memkit:start -->` and `<!-- memkit:end -->`.
 
