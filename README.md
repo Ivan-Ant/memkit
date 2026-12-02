@@ -6,13 +6,13 @@ A Claude Code plugin for project memory and token savings, built on plain files 
 
 | Part | What it does |
 |---|---|
-| SessionStart hook `status.py` | Date, the last 3 log headings, the number of open backlog entries and the 1-2 oldest. Up to 1,500 characters |
+| SessionStart hook `status.py` | Date, the current memkit scripts folder, the last 3 log headings, the number of open backlog entries and the 1-2 oldest. Up to 1,500 characters |
 | UserPromptSubmit hook `prompt_mark.py` | Time of every user prompt in `.claude/memkit/.prompts.log` (last 300 lines), for the token report |
 | PreToolUse hook `guard.py` | Read-only and append-only folders/files from the config: Edit/Write/MultiEdit/NotebookEdit and shell (rm, mv, sed -i, redirects…). The log is append-only by default |
 | Stop hook `log_reminder.py` | Once per session: if git sees other modified or new files since the log was last changed, asks for a log entry |
-| `scripts/history.py` | "How did we do X last time…": searches the log, then the project's session transcripts |
+| `history` skill + `scripts/history.py` | "How did we do X last time…": searches the log, then the project's session transcripts. The skill triggers on such questions by itself |
 | `scripts/token_report.py` | Tokens per task (`--task N`, `--list`, `--since`, `--until`, `--details`); above the threshold it reminds about the "Optimization report" |
-| `/mem-init` skill | Asks for the token threshold, name, end-of-reply links and mode; creates the config, memory files, a rules block in CLAUDE.md and a line in `.gitignore` |
+| `/memkit:mem-init` skill | Asks for the token threshold, name, end-of-reply links and mode; creates the config, memory files, a rules block in CLAUDE.md and a line in `.gitignore` |
 
 Memory files in the project (names can be changed in the config): `log.md` (the log), `HANDOFF.md` (work to continue, with a "Failed attempts (do not repeat)" section), `BACKLOG.md` (deferred work).
 
@@ -47,7 +47,7 @@ Restart the Claude Code session after installing.
 
 ### 3. Set it up in a project
 
-Open the project in Claude Code and run `/mem-init`. The skill asks for the token threshold, your name, the link type and the working mode, then creates `.claude/memkit.json`, `log.md`, `HANDOFF.md`, `BACKLOG.md` and a rules block in `CLAUDE.md`.
+Open the project in Claude Code and run `/memkit:mem-init`. The skill asks for the token threshold, your name, the link type and the working mode, then creates `.claude/memkit.json`, `log.md`, `HANDOFF.md`, `BACKLOG.md` and a rules block in `CLAUDE.md`.
 
 ### Updating
 
@@ -56,7 +56,7 @@ claude plugin marketplace update memkit
 claude plugin update memkit@memkit
 ```
 
-After updating, run `/mem-init` again in each project: the `CLAUDE.md` block contains the absolute path to the scripts.
+No re-run is needed after updating: the `CLAUDE.md` rules take the scripts folder from the status line at session start. Run `/memkit:mem-init` again only to pick up a newer rules block.
 
 ### Uninstalling
 
@@ -115,7 +115,7 @@ Or inside a Claude Code session, one message per command (quote the path if it c
 - `mode`: `propose-first` (on "how do I do this?", a plan and waiting for a go-ahead) or `act`.
 - `protected.readonly`: folders ending in `/` or files; existing content can't be changed, new files can be created. `protected.append_only`: append only; the one exception is the marker "(not implemented)" -> "(implemented…)".
 
-Re-running `/mem-init` keeps the other config fields, doesn't overwrite existing memory files and only updates the block between `<!-- memkit:start -->` and `<!-- memkit:end -->`. Run it again after a plugin update: the block contains the absolute path to the scripts.
+Re-running `/memkit:mem-init` keeps the other config fields, doesn't overwrite existing memory files and only updates the block between `<!-- memkit:start -->` and `<!-- memkit:end -->`.
 
 ## Hook behavior
 

@@ -1,7 +1,9 @@
 {
   "name": "memkit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Project memory and token savings on plain files under git: log, handoff, backlog, status at session start, file protection, log reminder, history search, token report.",
+  "author": {"name": "Ivan-Ant"},
+  "repository": "https://github.com/Ivan-Ant/memkit",
   "license": "MIT",
   "keywords": ["memory", "log", "handoff", "tokens", "hooks"]
 }

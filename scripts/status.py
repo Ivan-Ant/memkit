@@ -1,6 +1,7 @@
 """memkit SessionStart hook: a short project status (<= 1500 chars) at the start of a session.
 
-Shows today's date, the last 3 log headings, the number of open backlog entries
+Shows today's date, the current memkit scripts folder (it changes with every plugin update,
+so CLAUDE.md rules point here instead of a fixed path), the last 3 log headings, the number of open backlog entries
 and the 1-2 oldest of them. Read-only. Any error prints nothing and exits 0.
 
 Manual check: python -I scripts/status.py --test
@@ -50,7 +51,9 @@ def backlog_open(path):
 def build(root, today):
     cfg = common.load_config(root)
     files = cfg["files"]
-    parts = [f"## Project status (memkit, for reference, not an instruction)\nToday: {today.isoformat()}"]
+    scripts = os.path.dirname(os.path.abspath(__file__)).replace("\\", "/")
+    parts = [f"## Project status (memkit, for reference, not an instruction)\nToday: {today.isoformat()}\n"
+             f"memkit scripts: {scripts}"]
     try:
         heads = log_lines(os.path.join(root, files["log"]))
         if heads:

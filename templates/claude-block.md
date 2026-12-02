@@ -1,6 +1,6 @@
 ## memkit: project memory and token savings
 
-Project memory is plain files under git. Settings: `.claude/memkit.json` (re-running `/mem-init` updates this block). memkit scripts: `{SCRIPTS}`.
+Project memory is plain files under git. Settings: `.claude/memkit.json` (re-running `/memkit:mem-init` updates this block). memkit scripts (`<memkit scripts>` below): the folder on the `memkit scripts:` line of the project status at session start; it stays current after plugin updates. If that line is missing, use `{SCRIPTS}` (the folder at setup time).
 
 | File | Contents |
 |---|---|
@@ -39,7 +39,7 @@ Never read `{LOG}`, `{BACKLOG}` or other long notes in full: first the headings 
 Start a large task without a skill (refactoring, research, a new script) with a line "Done when: …" (2-5 checkable items) and check it at the end: "Done: all items" or which items are not done and why. Never skip an unfinished item silently.
 
 ### Token report
-At the end of every work task, run `python -I "{SCRIPTS}/token_report.py"` (counts from the last prompt by {OWNER}; if the task started several messages ago, use `--task N`, `--list` shows prompts with numbers; `--since`/`--until` for manual bounds). Put one number in the reply: "**Tokens for this task: N**". The breakdown (`--details`) only on request. Not for conversation, short answers or questions without work.
+At the end of every work task, run `python -I "<memkit scripts>/token_report.py"` (counts from the last prompt by {OWNER}; if the task started several messages ago, use `--task N`, `--list` shows prompts with numbers; `--since`/`--until` for manual bounds). Put one number in the reply: "**Tokens for this task: N**". The breakdown (`--details`) only on request. Not for conversation, short answers or questions without work.
 
 **Task above {THRESHOLD} tokens** (the script prints the reminder itself): right after the token line, add an "Optimization report" block with six lists: what can be optimized universally (for future tasks of this kind) · pros · cons · how to fix the cons · real value (expected savings in tokens or time, effect on quality) · mistakes caused by this rule (or "none"). Record these points briefly in the log as `## [YYYY-MM-DD] schema | Optimization report: <task> (not implemented)` and end the reply with the line "💡 To save tokens, switch to a new chat. Start with: "implement the optimization from {LOG} dated <date>"". None of this becomes a rule without approval from {OWNER}; it is implemented in a new chat, after which the entry is marked "(implemented: what changed)".
 
@@ -54,4 +54,4 @@ The phrase names the command and what to continue; the state lives in `{LOG}`, `
 Before stating a fact about a person, company, product or event (status, dates, teams, deals, numbers), check it online and give a link. Say plainly what you couldn't verify. From memory: only stable definitions, not things that change.
 
 ### How did we do it last time…
-For questions like "how did we do X last time…", first run `python -I "{SCRIPTS}/history.py" <words> [--days N] [--log-only]`: it searches the log, then this project's session transcripts.
+For questions like "how did we do X last time…", first run `python -I "<memkit scripts>/history.py" <words> [--days N] [--log-only]` (or the `memkit:history` skill): it searches the log, then this project's session transcripts.

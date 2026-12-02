@@ -114,6 +114,7 @@ def t_status():
     ctx = json.loads(out)["hookSpecificOutput"]["additionalContext"]
     assert code == 0 and len(ctx) <= 1500
     assert re.search(r"\d{4}-\d{2}-\d{2}", ctx) and "First entry" in ctx, ctx
+    assert re.search(r"memkit scripts: .+/scripts\n", ctx), ctx
     assert "3 open" in ctx and "1. Old" in ctx and "3. New" in ctx and "4. More" not in ctx, ctx
 
 
@@ -276,7 +277,11 @@ def t_manifests():
                 m = re.search(r"\$\{CLAUDE_PLUGIN_ROOT\}/(scripts/\w+\.py)", hk["command"])
                 assert m and os.path.exists(os.path.join(PLUGIN, m.group(1))), hk["command"]
     sk = read(os.path.join(PLUGIN, "skills", "mem-init", "SKILL.md"))
-    assert sk.startswith("---\nname: mem-init\n")
+    assert sk.startswith("---\nname: mem-init\n") and "disable-model-invocation: true" in sk
+    assert "${CLAUDE_PLUGIN_ROOT}/scripts/init.py" in sk
+    hs = read(os.path.join(PLUGIN, "skills", "history", "SKILL.md"))
+    assert hs.startswith("---\nname: history\n") and "${CLAUDE_PLUGIN_ROOT}/scripts/history.py" in hs
+    assert "MultiEdit" not in h["PreToolUse"][0]["matcher"]
 
 
 def t_no_personal():

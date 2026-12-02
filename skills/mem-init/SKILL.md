@@ -1,11 +1,12 @@
 ---
 name: mem-init
-description: Set up memkit in the current project: config .claude/memkit.json, memory files (log, handoff, backlog), a rules block in CLAUDE.md, a line in .gitignore. Use when the user types /mem-init, "set up memkit", "add memory to this project", or after a plugin update (re-running only refreshes the rules block).
+description: Set up memkit in the current project: config .claude/memkit.json, memory files (log, handoff, backlog), a rules block in CLAUDE.md, a line in .gitignore. Run with /memkit:mem-init; re-running keeps existing files and only refreshes the config and rules block.
+disable-model-invocation: true
 ---
 
-# /mem-init
+# /memkit:mem-init
 
-Setup script: `<this skill's folder>/../../scripts/init.py` (the skill folder is given at the start as "Base directory for this skill"). Below, `INIT` = its full path in quotes. Run it as `python -I INIT …` from the project root.
+Setup script: `${CLAUDE_PLUGIN_ROOT}/scripts/init.py`. Below, `INIT` = that path in quotes. Run it as `python -I INIT …` from the project root.
 
 ## Steps
 
@@ -25,7 +26,7 @@ Setup script: `<this skill's folder>/../../scripts/init.py` (the skill folder is
    ```
    `--readonly` with no paths clears the list. Exit code 2 = threshold too low: go back to step 2 with only that question.
 
-5. **Report** briefly: what was created (`created_files`), what happened to CLAUDE.md (`created`/`appended`/`updated`), `.gitignore`, protected paths. Remind the user that hooks take effect from the next session (status at start) and right away (guard, log reminder), and that after a plugin update `/mem-init` must be run again to refresh the scripts path in CLAUDE.md.
+5. **Report** briefly: what was created (`created_files`), what happened to CLAUDE.md (`created`/`appended`/`updated`), `.gitignore`, protected paths. Remind the user that hooks take effect from the next session (status at start) and right away (guard, log reminder), that the rules find the scripts through the `memkit scripts:` line of the session-start status, so a plugin update needs no re-run, and that "how did we do X last time" questions are handled by the `memkit:history` skill.
 
 ## Done when
 - `.claude/memkit.json` is written with the user's answers, threshold >= 500,000;
