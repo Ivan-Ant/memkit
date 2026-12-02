@@ -26,7 +26,7 @@ Memory files in the project (names can be changed in the config): `log.md` (the 
 
 ### 2. Install the plugin
 
-Claude Code installs plugins only from a known marketplace, so there are two steps: register this repository as a marketplace, then install the plugin from it. Pick the way that matches where you use Claude Code.
+Pick the way that matches where you use Claude Code.
 
 **Claude desktop app, one link.** Copy this link into your browser's address bar and open it. The Claude app opens the add-plugin dialog with memkit already filled in; confirm it there:
 
