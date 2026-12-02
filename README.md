@@ -46,7 +46,7 @@ GitHub does not make `claude://` links clickable, so it has to be copied. This l
 
 ```
 claude plugin marketplace add Ivan-Ant/memkit
-claude plugin install memkit@memkit
+claude plugin install memkit@ivan-ant
 ```
 
 The marketplace step is needed once per machine. Restart the Claude Code session after installing.
@@ -60,8 +60,8 @@ Open the project in Claude Code and run `/memkit:mem-init`. The skill asks for t
 In the desktop app, update from Settings → Plugins. In a terminal with the Claude Code CLI:
 
 ```
-claude plugin marketplace update memkit
-claude plugin update memkit@memkit
+claude plugin marketplace update ivan-ant
+claude plugin update memkit@ivan-ant
 ```
 
 No re-run is needed after updating: the `CLAUDE.md` rules take the scripts folder from the status line at session start. Run `/memkit:mem-init` again only to pick up a newer rules block.
@@ -71,8 +71,8 @@ No re-run is needed after updating: the `CLAUDE.md` rules take the scripts folde
 In the desktop app, use the `...` menu next to the plugin in Settings → Plugins. In a terminal with the Claude Code CLI:
 
 ```
-claude plugin uninstall memkit@memkit
-claude plugin marketplace remove memkit
+claude plugin uninstall memkit@ivan-ant
+claude plugin marketplace remove ivan-ant
 ```
 
 The memory files stay in the project. Remove the block between `<!-- memkit:start -->` and `<!-- memkit:end -->` in `CLAUDE.md` by hand.
@@ -84,9 +84,9 @@ To have the plugin offered to everyone who opens the project, add this to the pr
 ```json
 {
   "extraKnownMarketplaces": {
-    "memkit": { "source": { "source": "github", "repo": "Ivan-Ant/memkit" } }
+    "ivan-ant": { "source": { "source": "github", "repo": "Ivan-Ant/memkit" } }
   },
-  "enabledPlugins": { "memkit@memkit": true }
+  "enabledPlugins": { "memkit@ivan-ant": true }
 }
 ```
 
@@ -96,7 +96,7 @@ In a terminal with the Claude Code CLI:
 
 ```
 claude plugin marketplace add "<path to the memkit folder>"
-claude plugin install memkit@memkit
+claude plugin install memkit@ivan-ant
 ```
 ## Config `.claude/memkit.json`
 

@@ -1,6 +1,6 @@
 {
-  "name": "memkit",
-  "owner": {"name": "memkit"},
+  "name": "ivan-ant",
+  "owner": {"name": "Ivan-Ant"},
   "plugins": [
     {
       "name": "memkit",
